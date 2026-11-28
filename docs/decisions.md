@@ -44,3 +44,7 @@
 - Ganpat University "Code Connection" stays text-only until an image is supplied.
 - **By:** Liyani Patel (request in chat).
 - 2026-11-28 follow-up: added the Ganpat University "Code Connection" certificate image (from Liyani's photo, dark border trimmed, 896×615 WebP). No verify link, since the certificate has none. All three certificates now have images, and card text is aligned to the top so the dates line up.
+
+## 2026-11-28 — LMS live link removed
+- **Decided:** removed the LMS "Live project" button. A check on 2026-11-28 found the live site's backend can't reach MongoDB (every database request times out after 10s), so login fails for visitors. Add `liveUrl` back in `src/content.ts` once the backend works.
+- **By:** Liyani Patel (request in chat).

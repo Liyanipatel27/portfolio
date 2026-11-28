@@ -121,7 +121,6 @@ export const projects: Project[] = [
       'PDF certificates',
     ],
     stack: ['React.js', 'Vite', 'Node.js', 'Express.js', 'MongoDB', 'Mongoose', 'JWT', 'Google Gemini', 'Piston API', 'Cloudinary'],
-    liveUrl: 'https://learning-management-system-teal-seven.vercel.app',
     githubUrl: 'https://github.com/Liyanipatel27/learning-management-system',
     screenshots: [
       {
