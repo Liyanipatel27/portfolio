@@ -52,7 +52,7 @@
     @apply text-label font-medium uppercase text-text-muted;
   }
   .section {
-    @apply relative mx-auto w-full max-w-page px-4 py-24 sm:px-8 md:py-32 lg:px-12 lg:py-40;
+    @apply relative mx-auto w-full max-w-page px-4 py-14 sm:px-8 md:py-16 lg:px-12 lg:py-20;
   }
   .btn-outline {
     @apply inline-flex h-12 items-center gap-3 rounded-full border border-white/25 px-6 text-sm font-medium uppercase tracking-[0.16em] text-text transition-colors duration-300 hover:border-white hover:bg-white hover:text-bg;

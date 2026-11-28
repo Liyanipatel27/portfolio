@@ -5,7 +5,7 @@ export function Services() {
   return (
     <section id="services" aria-labelledby="services-title" className="section">
       <SectionHeading id="services-title" index="03" label="What I do" title="Services" />
-      <ul className="mt-16 grid gap-4 md:grid-cols-2">
+      <ul className="mt-12 grid gap-4 md:grid-cols-2">
         {services.map((s, i) => (
           <Reveal
             key={s.title}

@@ -16,7 +16,7 @@ export function Expertise() {
   return (
     <section id="components" aria-labelledby="components-title" className="section">
       <SectionHeading id="components-title" index="07" label="Technical expertise" title="Components" />
-      <ul className="mt-16 grid gap-px overflow-hidden rounded-[1.5rem] border border-white/10 bg-white/10 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="mt-12 grid gap-px overflow-hidden rounded-[1.5rem] border border-white/10 bg-white/10 sm:grid-cols-2 lg:grid-cols-3">
         {components.map((c, i) => {
           const Icon = icons[c.icon];
           return (

@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { ArrowUpRight, Github } from 'lucide-react';
 import { Reveal, SectionHeading } from '../Reveal';
@@ -38,25 +38,7 @@ function Cover({ kind }: { kind: Project['cover'] }) {
       </svg>
     );
   }
-  return (
-    <svg viewBox="0 0 400 250" className="h-full w-full" aria-hidden="true">
-      {Array.from({ length: 11 }).map((_, i) => (
-        <line key={`v${i}`} x1={20 + i * 36} y1="0" x2={20 + i * 36} y2="250" stroke="rgba(221,231,245,0.05)" />
-      ))}
-      <rect x="92" y="58" width="74" height="132" rx="4" fill="none" stroke={stroke} />
-      <rect x="226" y="72" width="66" height="118" rx="4" fill="none" stroke={faint} strokeDasharray="4 4" />
-      {[
-        [92, 58],
-        [166, 58],
-        [92, 190],
-        [166, 190],
-      ].map(([x, y], i) => (
-        <circle key={i} cx={x} cy={y} r="3" fill="#DDE7F5" />
-      ))}
-      <circle cx="129" cy="86" r="14" fill="none" stroke={stroke} />
-      <circle cx="259" cy="98" r="12" fill="none" stroke={faint} />
-    </svg>
-  );
+  return null;
 }
 
 function ProjectCard({ p, i }: { p: Project; i: number }) {
@@ -64,6 +46,9 @@ function ProjectCard({ p, i }: { p: Project; i: number }) {
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
   const y = useTransform(scrollYProgress, [0, 1], ['-6%', '6%']);
   const flip = i % 2 === 1;
+  const shots = p.screenshots ?? [];
+  const [shot, setShot] = useState(0);
+  const current = shots[shot];
 
   return (
     <li className="grid items-center gap-8 border-t border-white/10 py-12 lg:grid-cols-12 lg:gap-14 lg:py-16">
@@ -73,18 +58,64 @@ function ProjectCard({ p, i }: { p: Project; i: number }) {
           className="group relative aspect-[16/10] overflow-hidden rounded-[1.5rem] border border-white/10 bg-bg-2"
         >
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_30%_20%,rgba(157,183,216,0.12),transparent_60%)]" />
+          {current ? (
+            <div className="absolute inset-0 flex items-center justify-center p-[7%] pt-[12%]">
+              <motion.img
+                key={current.src}
+                src={current.src}
+                alt={current.alt}
+                loading="lazy"
+                initial={shot === 0 ? false : { opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.35 }}
+                className="max-h-full max-w-full rounded-lg object-contain shadow-[0_24px_60px_-12px_rgba(0,0,0,0.8)] ring-1 ring-white/10"
+              />
+            </div>
+          ) : (
           <motion.div style={{ y }} className="absolute inset-[-8%] transition-transform duration-700 ease-out group-hover:scale-[1.03]">
             {p.image ? (
               <img src={p.image} alt={`${p.name} screenshot`} loading="lazy" className="h-full w-full object-cover" />
             ) : (
-              <Cover kind={p.cover} />
+              p.cover && <Cover kind={p.cover} />
             )}
           </motion.div>
+          )}
           <span className="label absolute left-4 top-4 z-10 rounded-full border border-white/10 bg-bg/85 px-3 py-1.5">{p.kind}</span>
-          <span className="metal absolute bottom-4 right-6 font-display text-6xl font-extrabold tracking-tight opacity-80 md:text-7xl">
-            0{i + 1}
-          </span>
+          {!current && (
+            <span className="metal absolute bottom-4 right-6 font-display text-6xl font-extrabold tracking-tight opacity-80 md:text-7xl">
+              0{i + 1}
+            </span>
+          )}
         </div>
+        {shots.length > 1 && (
+          <div role="group" aria-label={`${p.name} screenshots`} className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
+            {shots.map((s, k) => (
+              <button
+                key={s.src}
+                type="button"
+                aria-pressed={k === shot}
+                onClick={() => setShot(k)}
+                className={`group/t overflow-hidden rounded-xl border text-left transition-colors duration-300 ${
+                  k === shot ? 'border-white/50 bg-card' : 'border-white/10 bg-bg-2 hover:border-white/30'
+                }`}
+              >
+                <span className="block aspect-[16/9] overflow-hidden">
+                  <img
+                    src={s.src}
+                    alt=""
+                    loading="lazy"
+                    className={`h-full w-full object-cover object-top transition-opacity duration-300 ${
+                      k === shot ? 'opacity-100' : 'opacity-50 group-hover/t:opacity-80'
+                    }`}
+                  />
+                </span>
+                <span className={`block truncate px-3 py-2 text-xs ${k === shot ? 'text-text' : 'text-text-muted'}`}>
+                  {s.label}
+                </span>
+              </button>
+            ))}
+          </div>
+        )}
       </Reveal>
 
       <Reveal delay={0.1} className={`lg:col-span-5 ${flip ? 'lg:order-1' : ''}`}>
@@ -144,7 +175,7 @@ export function Projects() {
   return (
     <section id="projects" aria-labelledby="projects-title" className="section">
       <SectionHeading id="projects-title" index="04" label="Selected work" title="Projects" />
-      <ol className="mt-16">
+      <ol className="mt-12">
         {projects.map((p, i) => (
           <ProjectCard key={p.name} p={p} i={i} />
         ))}
