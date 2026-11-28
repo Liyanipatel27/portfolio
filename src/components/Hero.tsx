@@ -140,7 +140,7 @@ function PortfolioWord({ phase, instant }: { phase: Phase; instant: boolean }) {
   return (
     <span
       aria-hidden="true"
-      className="metal-depth flex flex-wrap justify-center font-display text-[27vw] font-extrabold leading-[0.84] tracking-[-0.045em] md:text-[min(15.6vw,24rem)]"
+      className="metal-depth flex flex-wrap justify-center whitespace-nowrap font-display text-[29cqw] font-extrabold leading-[0.84] tracking-[-0.045em] md:flex-nowrap md:text-[16.9cqw]"
       style={{ perspective: 1200 }}
     >
       {WORD.split('').map((ch, i) => (
@@ -197,7 +197,7 @@ export function Hero({ phase, mode, skipped, timeline, onSkip }: Props) {
         <div className="relative mb-auto mt-[34svh] md:mt-[40svh]">
           <Glow phase={phase} />
           <IntroName phase={phase} />
-          <h1 id="hero-title" className="relative">
+          <h1 id="hero-title" className="relative [container-type:inline-size]">
             <span className="sr-only">
               {profile.name}, {profile.roleBold} {profile.roleItalic}.{' '}
             </span>
