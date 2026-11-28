@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: theme('spacing.nav');
+    background: theme('colors.bg.DEFAULT');
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+  body {
+    @apply bg-bg font-sans text-text antialiased;
+  }
+  ::selection {
+    background: #dde7f5;
+    color: #030303;
+  }
+  :focus-visible {
+    outline: 2px solid #dde7f5;
+    outline-offset: 4px;
+    border-radius: 2px;
+  }
+}
+
+@layer components {
+  /* Brushed silver: bright at the top, graphite at the bottom. */
+  .metal {
+    background-image: linear-gradient(
+      180deg,
+      #ffffff 0%,
+      #f1f3f6 24%,
+      #c3c9d0 48%,
+      #8a929c 68%,
+      #68717c 82%,
+      #30353b 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  /* A few pixels of graphite extrusion under the letters, then a soft cast shadow. */
+  .metal-depth {
+    filter: drop-shadow(0 1px 0 #50565e) drop-shadow(0 2px 0 #33373c) drop-shadow(0 3px 0 #1f2226)
+      drop-shadow(0 24px 40px rgba(0, 0, 0, 0.85));
+  }
+  .label {
+    @apply text-label font-medium uppercase text-text-muted;
+  }
+  .section {
+    @apply relative mx-auto w-full max-w-page px-4 py-24 sm:px-8 md:py-32 lg:px-12 lg:py-40;
+  }
+  .btn-outline {
+    @apply inline-flex h-12 items-center gap-3 rounded-full border border-white/25 px-6 text-sm font-medium uppercase tracking-[0.16em] text-text transition-colors duration-300 hover:border-white hover:bg-white hover:text-bg;
+  }
+}
